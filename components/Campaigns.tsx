@@ -1,7 +1,9 @@
+'use client';
+
 import React, { useState } from 'react';
-import { Campaign, CampaignChannel } from '../types';
+import { Campaign, CampaignChannel } from '@/types';
 import { Megaphone, Plus, Mail, Smartphone, Bell, Share2, Calendar, Users, BarChart3, ChevronRight, Check, X, Sparkles, Send, Clock, Edit2 } from 'lucide-react';
-import { suggestEmailDraft } from '../services/geminiService';
+import { suggestEmailDraft } from '@/services/geminiService';
 
 const MOCK_CAMPAIGNS: Campaign[] = [
     {
@@ -35,7 +37,7 @@ const MOCK_CAMPAIGNS: Campaign[] = [
 export const Campaigns: React.FC = () => {
     const [view, setView] = useState<'list' | 'create'>('list');
     const [campaigns, setCampaigns] = useState<Campaign[]>(MOCK_CAMPAIGNS);
-    
+
     // Create Mode State
     const [step, setStep] = useState(1);
     const [newCampaign, setNewCampaign] = useState<{
@@ -89,7 +91,7 @@ export const Campaigns: React.FC = () => {
         if (channel === 'social') prompt = "Write a social media post with hashtags for a new service launch.";
 
         const content = await suggestEmailDraft("Audience", prompt);
-        
+
         setNewCampaign(prev => ({
             ...prev,
             content: { ...prev.content, [channel]: content }
@@ -151,10 +153,10 @@ export const Campaigns: React.FC = () => {
                                 </td>
                                 <td className="px-6 py-4">
                                     <span className={`px-2 py-1 rounded-full text-xs font-medium 
-                                        ${c.status === 'Completed' ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' : 
-                                          c.status === 'Scheduled' ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400' : 
-                                          c.status === 'Sending' ? 'bg-lime-100 text-lime-700 dark:bg-lime-900/30 dark:text-lime-400 animate-pulse' :
-                                          'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'}`}>
+                                        ${c.status === 'Completed' ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' :
+                                            c.status === 'Scheduled' ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400' :
+                                                c.status === 'Sending' ? 'bg-lime-100 text-lime-700 dark:bg-lime-900/30 dark:text-lime-400 animate-pulse' :
+                                                    'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'}`}>
                                         {c.status}
                                     </span>
                                 </td>
@@ -211,7 +213,7 @@ export const Campaigns: React.FC = () => {
                         {step === 4 && "Design Content"}
                         {step === 5 && "Review & Schedule"}
                     </h3>
-                    <button onClick={() => setView('list')} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"><X className="w-5 h-5"/></button>
+                    <button onClick={() => setView('list')} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"><X className="w-5 h-5" /></button>
                 </div>
 
                 <div className="flex-1 p-8 overflow-y-auto">
@@ -219,11 +221,11 @@ export const Campaigns: React.FC = () => {
                         <div className="space-y-6 max-w-lg mx-auto">
                             <div>
                                 <label className="block text-sm font-bold text-slate-700 dark:text-slate-200 mb-2">Campaign Name</label>
-                                <input 
-                                    type="text" 
+                                <input
+                                    type="text"
                                     placeholder="e.g. Summer Sale 2026"
                                     value={newCampaign.name}
-                                    onChange={e => setNewCampaign({...newCampaign, name: e.target.value})}
+                                    onChange={e => setNewCampaign({ ...newCampaign, name: e.target.value })}
                                     className="w-full p-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-lime-500 focus:outline-none"
                                 />
                             </div>
@@ -244,13 +246,13 @@ export const Campaigns: React.FC = () => {
                             <p className="text-slate-500 dark:text-slate-400 text-sm mb-4">Who should receive this campaign? Select tags to include.</p>
                             <div className="flex flex-wrap gap-3">
                                 {['VIP', 'New Lead', 'Past Customers', 'Newsletter', 'Mobile App Users', 'High Value', 'Cold Leads'].map(tag => (
-                                    <button 
+                                    <button
                                         key={tag}
                                         onClick={() => {
-                                            const tags = newCampaign.tags.includes(tag) 
+                                            const tags = newCampaign.tags.includes(tag)
                                                 ? newCampaign.tags.filter(t => t !== tag)
                                                 : [...newCampaign.tags, tag];
-                                            setNewCampaign({...newCampaign, tags});
+                                            setNewCampaign({ ...newCampaign, tags });
                                         }}
                                         className={`px-4 py-2 rounded-lg border text-sm font-medium transition-all ${newCampaign.tags.includes(tag) ? 'bg-lime-100 border-lime-500 text-lime-800 dark:bg-lime-900/30 dark:text-lime-300' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-lime-300'}`}
                                     >
@@ -260,7 +262,7 @@ export const Campaigns: React.FC = () => {
                             </div>
                             <div className="mt-8 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-100 dark:border-blue-800 text-center">
                                 <p className="text-blue-800 dark:text-blue-300 font-bold text-lg">
-                                    {newCampaign.tags.length > 0 ? (newCampaign.tags.length * 142) : 0} 
+                                    {newCampaign.tags.length > 0 ? (newCampaign.tags.length * 142) : 0}
                                 </p>
                                 <p className="text-blue-600 dark:text-blue-400 text-sm">Estimated Audience Size</p>
                             </div>
@@ -278,13 +280,13 @@ export const Campaigns: React.FC = () => {
                                 const Icon = c.icon;
                                 const isSelected = newCampaign.channels.includes(c.id as CampaignChannel);
                                 return (
-                                    <button 
+                                    <button
                                         key={c.id}
                                         onClick={() => {
                                             const channels = isSelected
                                                 ? newCampaign.channels.filter(ch => ch !== c.id)
                                                 : [...newCampaign.channels, c.id as CampaignChannel];
-                                            setNewCampaign({...newCampaign, channels});
+                                            setNewCampaign({ ...newCampaign, channels });
                                         }}
                                         className={`p-6 rounded-xl border-2 text-left transition-all group ${isSelected ? 'border-lime-500 bg-lime-50 dark:bg-lime-900/20' : 'border-slate-200 dark:border-slate-700 hover:border-lime-300 bg-slate-50 dark:bg-slate-800'}`}
                                     >
@@ -311,7 +313,7 @@ export const Campaigns: React.FC = () => {
                                             {channel === 'social' && <Share2 className="w-4 h-4" />}
                                             {channel} Content
                                         </h4>
-                                        <button 
+                                        <button
                                             onClick={() => generateAIContent(channel)}
                                             disabled={aiLoading}
                                             className="text-xs flex items-center gap-1 text-purple-600 dark:text-purple-400 font-bold hover:bg-purple-100 dark:hover:bg-purple-900/30 px-3 py-1.5 rounded-lg transition-colors"
@@ -320,11 +322,11 @@ export const Campaigns: React.FC = () => {
                                             AI Draft
                                         </button>
                                     </div>
-                                    <textarea 
+                                    <textarea
                                         rows={channel === 'email' ? 6 : 3}
                                         placeholder={`Enter your ${channel} content here...`}
                                         value={(newCampaign.content as any)[channel]}
-                                        onChange={e => setNewCampaign({...newCampaign, content: { ...newCampaign.content, [channel]: e.target.value }})}
+                                        onChange={e => setNewCampaign({ ...newCampaign, content: { ...newCampaign.content, [channel]: e.target.value } })}
                                         className="w-full p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:ring-2 focus:ring-lime-500 focus:outline-none resize-none"
                                     />
                                 </div>
@@ -340,40 +342,40 @@ export const Campaigns: React.FC = () => {
                             <div className="bg-slate-50 dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700 text-center">
                                 <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100 mb-2">{newCampaign.name}</h3>
                                 <p className="text-slate-500 dark:text-slate-400 text-sm mb-4">
-                                    Ready to send to <strong className="text-lime-600">{newCampaign.tags.length * 142} contacts</strong> via 
+                                    Ready to send to <strong className="text-lime-600">{newCampaign.tags.length * 142} contacts</strong> via
                                     <strong className="uppercase ml-1">{newCampaign.channels.join(', ')}</strong>.
                                 </p>
                             </div>
 
                             <div className="space-y-4">
-                                <div className={`p-4 border rounded-xl cursor-pointer transition-all flex items-center justify-between ${newCampaign.schedule === 'now' ? 'border-lime-500 bg-lime-50 dark:bg-lime-900/20' : 'border-slate-200 dark:border-slate-700'}`} onClick={() => setNewCampaign({...newCampaign, schedule: 'now'})}>
+                                <div className={`p-4 border rounded-xl cursor-pointer transition-all flex items-center justify-between ${newCampaign.schedule === 'now' ? 'border-lime-500 bg-lime-50 dark:bg-lime-900/20' : 'border-slate-200 dark:border-slate-700'}`} onClick={() => setNewCampaign({ ...newCampaign, schedule: 'now' })}>
                                     <div className="flex items-center gap-3">
-                                        <div className={`p-2 rounded-full ${newCampaign.schedule === 'now' ? 'bg-lime-500 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-400'}`}><Send className="w-5 h-5"/></div>
+                                        <div className={`p-2 rounded-full ${newCampaign.schedule === 'now' ? 'bg-lime-500 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-400'}`}><Send className="w-5 h-5" /></div>
                                         <div>
                                             <h4 className="font-bold text-slate-800 dark:text-slate-200">Send Immediately</h4>
                                             <p className="text-xs text-slate-500">Launch campaign as soon as possible.</p>
                                         </div>
                                     </div>
-                                    {newCampaign.schedule === 'now' && <Check className="w-5 h-5 text-lime-600"/>}
+                                    {newCampaign.schedule === 'now' && <Check className="w-5 h-5 text-lime-600" />}
                                 </div>
 
-                                <div className={`p-4 border rounded-xl cursor-pointer transition-all ${newCampaign.schedule === 'later' ? 'border-lime-500 bg-lime-50 dark:bg-lime-900/20' : 'border-slate-200 dark:border-slate-700'}`} onClick={() => setNewCampaign({...newCampaign, schedule: 'later'})}>
+                                <div className={`p-4 border rounded-xl cursor-pointer transition-all ${newCampaign.schedule === 'later' ? 'border-lime-500 bg-lime-50 dark:bg-lime-900/20' : 'border-slate-200 dark:border-slate-700'}`} onClick={() => setNewCampaign({ ...newCampaign, schedule: 'later' })}>
                                     <div className="flex items-center justify-between mb-3">
                                         <div className="flex items-center gap-3">
-                                            <div className={`p-2 rounded-full ${newCampaign.schedule === 'later' ? 'bg-lime-500 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-400'}`}><Calendar className="w-5 h-5"/></div>
+                                            <div className={`p-2 rounded-full ${newCampaign.schedule === 'later' ? 'bg-lime-500 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-400'}`}><Calendar className="w-5 h-5" /></div>
                                             <div>
                                                 <h4 className="font-bold text-slate-800 dark:text-slate-200">Schedule for Later</h4>
                                                 <p className="text-xs text-slate-500">Pick a future date and time.</p>
                                             </div>
                                         </div>
-                                        {newCampaign.schedule === 'later' && <Check className="w-5 h-5 text-lime-600"/>}
+                                        {newCampaign.schedule === 'later' && <Check className="w-5 h-5 text-lime-600" />}
                                     </div>
                                     {newCampaign.schedule === 'later' && (
-                                        <input 
-                                            type="datetime-local" 
+                                        <input
+                                            type="datetime-local"
                                             className="w-full p-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg text-sm"
                                             value={newCampaign.scheduledDate}
-                                            onChange={e => setNewCampaign({...newCampaign, scheduledDate: e.target.value})}
+                                            onChange={e => setNewCampaign({ ...newCampaign, scheduledDate: e.target.value })}
                                         />
                                     )}
                                 </div>
@@ -383,7 +385,7 @@ export const Campaigns: React.FC = () => {
                 </div>
 
                 <div className="p-6 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex justify-between">
-                    <button 
+                    <button
                         onClick={() => setStep(Math.max(1, step - 1))}
                         disabled={step === 1}
                         className="px-6 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-medium hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-50 transition-colors"
@@ -391,18 +393,18 @@ export const Campaigns: React.FC = () => {
                         Back
                     </button>
                     {step < 5 ? (
-                        <button 
+                        <button
                             onClick={() => setStep(step + 1)}
                             className="px-6 py-2.5 bg-slate-800 dark:bg-white text-white dark:text-slate-900 rounded-lg font-bold hover:opacity-90 transition-colors flex items-center gap-2"
                         >
                             Next Step <ChevronRight className="w-4 h-4" />
                         </button>
                     ) : (
-                        <button 
+                        <button
                             onClick={handleCreateCampaign}
                             className="px-8 py-2.5 bg-lime-600 text-white rounded-lg font-bold hover:bg-lime-700 transition-colors shadow-lg shadow-lime-600/20 flex items-center gap-2"
                         >
-                            {newCampaign.schedule === 'now' ? <Send className="w-4 h-4"/> : <Clock className="w-4 h-4"/>}
+                            {newCampaign.schedule === 'now' ? <Send className="w-4 h-4" /> : <Clock className="w-4 h-4" />}
                             {newCampaign.schedule === 'now' ? 'Launch Campaign' : 'Schedule Campaign'}
                         </button>
                     )}
@@ -419,7 +421,7 @@ export const Campaigns: React.FC = () => {
                     <p className="text-slate-500 dark:text-slate-400 text-sm">Orchestrate marketing across Email, SMS, Push & Social.</p>
                 </div>
                 {view === 'list' && (
-                    <button 
+                    <button
                         onClick={() => setView('create')}
                         className="px-4 py-2 bg-lime-600 text-white rounded-lg text-sm font-medium hover:bg-lime-700 transition-colors flex items-center gap-2 shadow-sm"
                     >
